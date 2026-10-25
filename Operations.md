@@ -24,7 +24,7 @@ twice is harmless (the second copy exits because port 18081 is taken).
 **Foreground:** `start_all.bat` opens each process in its own console window instead. Close a
 window to stop that process.
 
-Requirements: Python 3.10+ (no extra packages), .NET 10 runtime, the `bf_tables.bin` file in
+Requirements: Python 3.10+ (standard library only; Pillow is optional, for extracting the admin page images), .NET 10 runtime, the `bf_tables.bin` file in
 `server/`.
 
 ## 2. Client setup (each player, RPCS3)
