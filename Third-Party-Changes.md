@@ -9,11 +9,11 @@ are relative to `hsg6/`.
 - Upstream: https://github.com/Horizon-Private-Server/horizon-server, by Daniel Gerendasy and the
   Horizon contributors
 - License: MIT (© 2020 Daniel Gerendasy). The full notice is in
-  [`docs/licenses/horizon-server-LICENSE.txt`](https://github.com/Ninetime/gravitygolf/blob/hsg6-server/hsg6/docs/licenses/horizon-server-LICENSE.txt) and applies to the
+  [`docs/licenses/horizon-server-LICENSE.txt`](https://github.com/Ninetime/gravitygolf/blob/main/hsg6/docs/licenses/horizon-server-LICENSE.txt) and applies to the
   Horizon-derived parts of the patch and of the json config files.
 - Base commit: `b1a0d0398f58b2d2b72ffc122053e788e794185a` ("Merge pull request #38 … dme-improvements")
 - Source: git submodule `thirdparty/horizon-server`, pinned to the base commit.
-- Full diff: [`docs/horizon-server.patch`](https://github.com/Ninetime/gravitygolf/blob/hsg6-server/hsg6/docs/horizon-server.patch) (new files are included). The submodule
+- Full diff: [`docs/horizon-server.patch`](https://github.com/Ninetime/gravitygolf/blob/main/hsg6/docs/horizon-server.patch) (new files are included). The submodule
   stays at the unmodified upstream commit, and the patch is applied to its working tree at build
   time (`ignore = dirty` in `.gitmodules` keeps that out of `git status`).
 - Build: `python build.py` applies the patch, runs `dotnet build <project>.csproj -c Release`

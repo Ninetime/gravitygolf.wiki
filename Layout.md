@@ -8,7 +8,7 @@
 | `hsg6/build.py` | one-step setup: builds the patched Horizon servers and generates the game data ([Building](Building)) |
 | `hsg6/supervisor.py`, `*.bat` | start, stop and keep all servers running ([Operations](Operations)) |
 | `hsg6/docs/` | `horizon-server.patch` (the Horizon changes), `licenses/` (third-party license notices), `images/` (README screenshots) |
-| `src/`, `Cargo.toml` | an earlier Rust prototype that only logged the game's requests; not needed to run the server |
+| branch `original` | an earlier Rust prototype that only logged the game's requests; not needed to run the server |
 
 Files that are generated or come from the game aren't tracked; `hsg6/.gitignore` lists them.
 [Building](Building) recreates them.

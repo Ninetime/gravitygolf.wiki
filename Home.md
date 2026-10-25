@@ -1,7 +1,7 @@
 # Gravity Golf wiki
 
 Documentation for the Hot Shots Golf: World Invitational (NPUA80864) revival server. The
-[README](https://github.com/Ninetime/gravitygolf/blob/hsg6-server/README.md) has the overview, requirements and quick setup.
+[README](https://github.com/Ninetime/gravitygolf/blob/main/README.md) has the overview, requirements and quick setup.
 
 | page | contents |
 |---|---|

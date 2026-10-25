@@ -18,7 +18,7 @@ come from the game. `build.py` sets up both in one step.
 ## 1. Get the code
 
 ```sh
-git clone --recursive -b hsg6-server https://github.com/Ninetime/gravitygolf.git
+git clone --recursive https://github.com/Ninetime/gravitygolf.git
 ```
 
 A plain clone or GitHub's "Download ZIP" also works: `build.py` fetches Horizon itself if the
@@ -94,6 +94,6 @@ you first save, built-in defaults are used. The public status page is at
 
 ## Next steps
 
-- [Connecting with RPCS3](https://github.com/Ninetime/gravitygolf/blob/hsg6-server/README.md#connecting-with-rpcs3)
+- [Connecting with RPCS3](https://github.com/Ninetime/gravitygolf/blob/main/README.md#connecting-with-rpcs3)
 - [Operations](Operations): configuration, hosting for other players, the admin page, backups
   and troubleshooting.
