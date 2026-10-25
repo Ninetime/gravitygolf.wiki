@@ -7,22 +7,28 @@ Paths are relative to `hsg6/`.
 | process | folder | ports | purpose |
 |---|---|---|---|
 | `python hsg6_http.py` | `server/` | TCP 18000 (game), TCP 18080 (admin, all addresses), TCP 18082 (public status page) | ss.info, game API, real API, app data, admin page, public page |
-| `Server.UniverseInformation.exe` | `muis/` | TCP 10075 | Medius universe list |
-| `Server.Medius.exe` | `medius/` | TCP 10079 (MAS), 10078 (MLS), 10077 (MPS, internal), 10081 (status, localhost) | Medius login and lobby |
-| `Server.Dme.exe` | `dme/` | TCP 10073, UDP 50000 | lobby/room game worlds |
-| `Server.NAT.exe` | `nat/` | UDP 10070 | NAT address discovery |
+| `Server.UniverseInformation` | `muis/` | TCP 10075 | Medius universe list |
+| `Server.Medius` | `medius/` | TCP 10079 (MAS), 10078 (MLS), 10077 (MPS, internal), 10081 (status, localhost) | Medius login and lobby |
+| `Server.Dme` | `dme/` | TCP 10073, UDP 50000 and up (one port per connected player) | lobby/room game worlds |
+| `Server.NAT` | `nat/` | UDP 10070 | NAT address discovery |
 
+The Medius servers run as `Server.<name>.exe` on Windows and `dotnet Server.<name>.dll` on Linux.
 Start order: HTTP, MUIS, Medius, then DME (it registers with Medius on 10077), then NAT.
 
-**Background (recommended):** `start_background.bat` runs `supervisor.py` with no window. The
+**Background (recommended):** `start_background.bat` (Windows) or `./start.sh` (Linux) runs
+`supervisor.py` in the background. The
 supervisor starts all five processes hidden, writes their console output to `logs\<name>.log`
 (rotated at 20 MB, one `.old` kept), restarts any process that exits on its own after 5 s, and
 exposes a control API on 127.0.0.1:18081. Status, start/stop/restart and a live log viewer are on
-the admin page's **Settings** tab. `stop_all.bat` stops everything. Starting the supervisor
+the admin page's **Settings** tab. `stop_all.bat` / `./stop.sh`, or SIGTERM to the supervisor,
+stops everything. Starting the supervisor
 twice is harmless (the second copy exits because port 18081 is taken).
 
-**Foreground:** `start_all.bat` opens each process in its own console window instead. Close a
-window to stop that process.
+**Foreground (Windows):** `start_all.bat` opens each process in its own console window instead.
+Close a window to stop that process.
+
+**systemd (Linux):** `linux/hsg6.service` runs the supervisor as a service; see
+[Building](Building#running-on-linux).
 
 Requirements: Python 3.10+ (standard library only; Pillow is optional, for extracting the admin page images), .NET 10 runtime, the `bf_tables.bin` file in
 `server/`.
@@ -46,7 +52,10 @@ Requirements: Python 3.10+ (standard library only; Pillow is optional, for extra
   (10078). By default it uses an auto-detected LAN/VPN address.
 * `dme/dme.json`: the DME announces its own IP; set `PublicIpOverride` in it as well when behind NAT.
 * `medius/medius.json` → `NATIp` = public IP of the NAT server.
-* Forward TCP 18000, 10073, 10075, 10078, 10079 and UDP 10070, 50000. Forward TCP 18082 too if you
+* Forward TCP 18000, 10073, 10075, 10078, 10079 and UDP 10070 plus a range starting at 50000. The
+  DME gives each connected player their own UDP port, counting up from 50000 (`UDPPort` in
+  `dme/dme.json`), so size the range to the most players you expect online at once, e.g.
+  50000-50199. Forward TCP 18082 too if you
   want the public status page reachable. **Do not** forward 10077, 10081 or 18081. Forwarding 18080 makes the admin page
   reachable from the internet; see the admin page section before doing that.
 
@@ -93,7 +102,7 @@ Served by the HTTP process. **Login required.**
     a removed account is logged out at once);
   * **Server processes**: state, PID, restart count, Start/Stop/Restart buttons, and **Shut down
     server** (asks you to type SHUTDOWN; stops every process including the admin and public pages;
-    start again with `start_background.bat`). Needs the background supervisor;
+    start again with `start_background.bat` / `./start.sh`). Needs the background supervisor;
   * **Log**: live console output of each process (filter by text or `/regex/`, optionally hiding
     Medius echo and keep-alive noise).
 * **Status** (refreshes every 5 s): server time (JST), today's tournaments, the current series,
@@ -199,7 +208,7 @@ in the header). The 3-minute delay also blurs exactly when someone came online.
    - `--skip-horizon` does only the game-data part; leaving out `--usrdir` does only Horizon
 3. `online_grade.csv`, `online_avatar_action.csv`, `online_item.csv` and `Rank_AutoHandi.txt`
    are hand-written and tracked (see [Protocol](Protocol) §4.2).
-4. Start everything (`start_background.bat`). Open the admin page from the server machine to
+4. Start everything (`start_background.bat`, or `./start.sh` on Linux). Open the admin page from the server machine to
    create the first admin account, then set news, rule sets and the lobby layout. Until the
    first save, `settings.py` defaults are used and `data/settings.json` doesn't exist.
 

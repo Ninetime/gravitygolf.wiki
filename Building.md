@@ -12,8 +12,8 @@ come from the game. `build.py` sets up both in one step.
 - Python 3.10 or newer. The server itself only uses the standard library; [Pillow](https://pypi.org/project/pillow/) (`pip install pillow`) is optional and only used to extract the admin page images.
 - The [.NET 10 SDK](https://dotnet.microsoft.com/download) and [git](https://git-scm.com/), to
   build the Medius servers.
-- Windows. The `.bat` scripts and the supervisor assume it, but the Python and .NET parts are
-  cross-platform.
+- Windows or Linux (tested on Ubuntu 24.04). On Linux, run the commands below with `python3`, and
+  see [Running on Linux](#running-on-linux).
 
 ## 1. Get the code
 
@@ -86,6 +86,31 @@ start_background.bat    &rem all servers, hidden, with auto-restart (stop_all.ba
 ```
 
 You can use `start_all.bat` instead, which opens each server in its own console window.
+
+### Running on Linux
+
+```sh
+cd hsg6
+./start.sh      # all servers in the background, with auto-restart; ./stop.sh stops them
+```
+
+For a permanent install, use the systemd unit instead:
+1. Edit `User=` and `WorkingDirectory=` in `linux/hsg6.service`.
+2. `sudo cp linux/hsg6.service /etc/systemd/system/`
+3. `sudo systemctl daemon-reload && sudo systemctl enable --now hsg6`
+
+`systemctl stop hsg6` stops every server cleanly.
+
+Notes:
+- **Runtime:** the Medius servers run with `dotnet <name>.dll`, so the .NET 10 runtime (or SDK)
+  must be on `PATH` for the user running them.
+- **Game data:** it's extracted from the installed game, which is normally on your PC. Either copy
+  the game's `NPUA80864/USRDIR` folder to the server and run `build.py --usrdir` there, or build
+  on the PC and copy the generated files over:
+  - `server/appdata/`
+  - `server/data/gamedata.json`
+  - `server/admin/img/`
+  - `server/www/`
 
 Then open the admin page at <http://127.0.0.1:18080/> on the server machine and create the first
 admin account. From there you can set the news, rule sets, daily schedule and lobby layout. Until
