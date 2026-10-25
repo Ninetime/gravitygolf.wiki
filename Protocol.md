@@ -96,7 +96,7 @@ Every message is an **envelope**:
 8010 {}                       end
 ```
 Common request elements: `0010` = product code `"NPUA80864"`, `0050` = u32 (2), `0020` = player
-online id + `#`, e.g. `"Ninetime#"`.
+online id + `#`, e.g. `"Player#"`.
 
 Example: login reply
 ```
@@ -447,9 +447,12 @@ lobby.csv        <n>,<map>,<name>,<flag>,<capacity>  one block per CLUBHOUSE (sh
 
 ## 7. Tools used
 
-* Ghidra 12.1.2 project `E:\IT\tools\HSG6\ghidra` (`dc.sh <out.c> <addr>…` decompiles headlessly;
-  `refs.sh` lists references; `MkFunc.java` creates a function at an address).
-* RPCS3 PINE IPC (`E:\IT\tools\rpcs3_ipc.py`) for live memory reads; `source\hsg6\tools\watch_net.py`
-  logs the network state machine. PINE accepts **one client at a time**.
-* `server/tools/extract_appdata.py`, `server/tools/extract_gamedata.py` regenerate every
-  game-derived file from an installed copy of the game.
+* **Ghidra** (12.1.2) for static analysis of the decrypted game executable (`EBOOT.elf`). Tip: in
+  Ghidra's `ppc_64_32.cspec`, add `r2` to `<unaffected>` so TOC-relative loads decompile to
+  constants. This only changes analysis output.
+* **RPCS3's IPC server** (PINE; Configuration → IPC → Enable IPC Server) for live memory reads of
+  the running game. `tools/watch_net.py` uses it to log the network state machine; it needs a
+  PINE client module, `rpcs3_ipc.py`, on `PYTHONPATH`. PINE accepts **one client at a time**.
+* `server/tools/extract_appdata.py`, `server/tools/extract_gamedata.py` and
+  `server/tools/extract_admin_images.py` regenerate every game-derived file from an installed copy
+  of the game.

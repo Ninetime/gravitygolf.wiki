@@ -27,7 +27,7 @@ submodule is missing.
 ## 2. Build
 
 `<USRDIR>` is the game's folder inside RPCS3, for example
-`D:/Games/rpcs3/dev_hdd0/game/NPUA80864/USRDIR`.
+`<RPCS3 folder>/dev_hdd0/game/NPUA80864/USRDIR`.
 
 ```sh
 cd gravitygolf/hsg6

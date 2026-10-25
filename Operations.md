@@ -115,7 +115,7 @@ Served by the HTTP process. **Login required.**
   single rule set, and "Reset lobby layout to default" (Lobby Layout tab) load the factory values
   (`settings.DEFAULTS`) into the editor. Nothing changes until you press Save. Resetting all rule
   sets switches any daily tournament that used a removed rule set to `standard`.
-* **Player names**: the game logs in with its name plus a trailing `#` (e.g. `Ninetime#`). The
+* **Player names**: the game logs in with its name plus a trailing `#` (e.g. `Player#`). The
   admin page hides the `#`; scores, rankings and logs keep the exact name.
 * **Series**: a "Current tour" panel shows the tour in effect today and whether it is a configured
   series or the automatic calendar month ("Make it an editable series" copies it into the list).

@@ -51,13 +51,13 @@ plain HTTP port 18000. The current patch entry is on the [RPCS3 Patch](RPCS3-Pat
 
 ## 3. RPCS3 per-game configuration
 
-`config/custom_configs/config_NPUA80864.yml` → Network → `IP swap list: cmnap.scej-online.jp=127.0.0.1`
-(replace `127.0.0.1` with the server's address for remote players). A backup of the original is at
-`config_NPUA80864.yml.bak-hsg6`.
+Each player points the game's host name at the server with the custom game configuration's
+Network → **IP swap list**: `cmnap.scej-online.jp=<server IP>` (`127.0.0.1` when the server runs on
+the same PC). See [Operations](Operations) §2.
 
 ## 4. Ghidra (analysis only)
 
-`ppc_64_32.cspec` in Ghidra 12.1.2: `r2` added to `<unaffected>` (backup `.bak`) so TOC-relative
+For analysis, `r2` was added to `<unaffected>` in Ghidra's `ppc_64_32.cspec`, so TOC-relative
 loads decompile to constants. This only affects analysis output, not the server.
 
 ## 5. Known RPCS3 limitation (not changed)
